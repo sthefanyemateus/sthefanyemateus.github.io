@@ -411,7 +411,7 @@ td.n{text-align:right;white-space:nowrap}
 <dialog id="res">
   <form class="dlg" id="res-form" novalidate>
     <h3 id="res-t"></h3>
-    <p id="res-p">Coloque seu nome para reservar. Assim o presente fica indisponível para os outros convidados.</p>
+    <p id="res-p">Coloque seu nome para reservar. Assim o presente fica indisponível para os outros convidados, e você compra onde preferir.</p>
     <div id="res-nwrap"><label for="res-nome">Seu nome</label><input type="text" id="res-nome" maxlength="120" autocomplete="name"></div>
     <p class="err" id="res-err" role="alert"></p>
     <div class="row" id="res-acts">
@@ -419,7 +419,7 @@ td.n{text-align:right;white-space:nowrap}
       <button class="btn" type="button" data-close>Cancelar</button>
     </div>
     <div class="row" id="res-done" hidden>
-      <a class="btn solid" id="res-link" href="#" target="_blank" rel="noopener">Comprar na loja</a>
+      <a class="btn solid" id="res-link" href="#" target="_blank" rel="noopener">Ver sugestão de loja</a>
       <button class="btn" type="button" data-close>Fechar</button>
     </div>
   </form>
@@ -543,36 +543,36 @@ td.n{text-align:right;white-space:nowrap}
   /* Lista base — aparece enquanto a planilha não está conectada.
      Depois de conectada, a lista passa a vir da aba "Presentes" da planilha. */
   const BASE = [
-    ['Cozinha','Jogo de panelas antiaderente','Para os primeiros almoços da casa nova.',350],
-    ['Cozinha','Panela de pressão','Feijão de domingo garantido.',180],
-    ['Cozinha','Air fryer','Praticidade no dia a dia.',400],
-    ['Cozinha','Liquidificador','Sucos, vitaminas e molhos.',180],
-    ['Cozinha','Batedeira','Para os bolos de fim de semana.',250],
-    ['Cozinha','Mixer','Sopas e cremes em segundos.',150],
-    ['Cozinha','Cafeteira elétrica','O café da manhã do casal.',150],
-    ['Cozinha','Micro-ondas','Esquentar a marmita sem pressa.',600],
-    ['Cozinha','Sanduicheira','Lanche rápido no fim do dia.',100],
-    ['Cozinha','Jogo de facas','Afiadas para a cozinha nova.',120],
-    ['Cozinha','Potes herméticos','Cozinha organizada.',90],
-    ['Cozinha','Kit de assadeiras','Para lasanhas e bolos.',90],
-    ['Cozinha','Escorredor de louça','Item que toda casa precisa.',80],
-    ['Mesa','Aparelho de jantar','Pratos fundos, rasos e de sobremesa.',220],
-    ['Mesa','Faqueiro 24 peças','Para receber a família.',120],
-    ['Mesa','Jogo de copos','Para brindar em casa.',80],
-    ['Mesa','Jogo de taças','Para as datas especiais.',100],
-    ['Mesa','Jogo americano e guardanapos','Mesa posta com carinho.',70],
-    ['Quarto e banho','Jogo de cama casal','Lençol, fronhas e muito descanso.',200],
-    ['Quarto e banho','Edredom casal','Para as noites frias de Minas.',220],
-    ['Quarto e banho','Par de travesseiros','Bons sonhos para os dois.',120],
-    ['Quarto e banho','Jogo de toalhas de banho','Macias e de casa nova.',150],
-    ['Quarto e banho','Tapetes de banheiro','Conforto ao sair do banho.',60],
-    ['Casa','Aspirador de pó','Faxina mais leve.',300],
-    ['Casa','Ferro de passar','Roupa sempre alinhada.',130],
-    ['Casa','Ventilador','Para o calor do verão.',200],
-    ['Casa','Varal de chão','Para a área de serviço.',90],
-    ['Casa','Cesto de roupa','Organização no quarto.',70],
-    ['Casa','Kit de organizadores','Armários em ordem.',80]
-  ].map((g, i) => ({ id: String(i + 1), cat: g[0], nome: g[1], desc: g[2], preco: g[3], link: '', img: '', disponivel: true }));
+    ['Cozinha','Jogo de panelas antiaderente','Para os primeiros almoços da casa nova.'],
+    ['Cozinha','Panela de pressão','Feijão de domingo garantido.'],
+    ['Cozinha','Air fryer','Praticidade no dia a dia.'],
+    ['Cozinha','Liquidificador','Sucos, vitaminas e molhos.'],
+    ['Cozinha','Batedeira','Para os bolos de fim de semana.'],
+    ['Cozinha','Mixer','Sopas e cremes em segundos.'],
+    ['Cozinha','Cafeteira elétrica','O café da manhã do casal.'],
+    ['Cozinha','Micro-ondas','Esquentar a marmita sem pressa.'],
+    ['Cozinha','Sanduicheira','Lanche rápido no fim do dia.'],
+    ['Cozinha','Jogo de facas','Afiadas para a cozinha nova.'],
+    ['Cozinha','Potes herméticos','Cozinha organizada.'],
+    ['Cozinha','Kit de assadeiras','Para lasanhas e bolos.'],
+    ['Cozinha','Escorredor de louça','Item que toda casa precisa.'],
+    ['Mesa','Aparelho de jantar','Pratos fundos, rasos e de sobremesa.'],
+    ['Mesa','Faqueiro 24 peças','Para receber a família.'],
+    ['Mesa','Jogo de copos','Para brindar em casa.'],
+    ['Mesa','Jogo de taças','Para as datas especiais.'],
+    ['Mesa','Jogo americano e guardanapos','Mesa posta com carinho.'],
+    ['Quarto e banho','Jogo de cama casal','Lençol, fronhas e muito descanso.'],
+    ['Quarto e banho','Edredom casal','Para as noites frias de Minas.'],
+    ['Quarto e banho','Par de travesseiros','Bons sonhos para os dois.'],
+    ['Quarto e banho','Jogo de toalhas de banho','Macias e de casa nova.'],
+    ['Quarto e banho','Tapetes de banheiro','Conforto ao sair do banho.'],
+    ['Casa','Aspirador de pó','Faxina mais leve.'],
+    ['Casa','Ferro de passar','Roupa sempre alinhada.'],
+    ['Casa','Ventilador','Para o calor do verão.'],
+    ['Casa','Varal de chão','Para a área de serviço.'],
+    ['Casa','Cesto de roupa','Organização no quarto.'],
+    ['Casa','Kit de organizadores','Armários em ordem.']
+  ].map((g, i) => ({ id: String(i + 1), cat: g[0], nome: g[1], desc: g[2], link: '', img: '', disponivel: true }));
 
   let GIFTS = [], cat = 'Todos', soDisp = false, atual = null, online = false;
   const icon = '<svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5" fill="none" stroke="#6b2230" stroke-width="1.4"/><path d="M3 9h18M12 9v11" stroke="#6b2230" stroke-width="1.4"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z" fill="#f2b632"/></svg>';
@@ -588,7 +588,7 @@ td.n{text-align:right;white-space:nowrap}
         '<div class="ph-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : icon) + '</div>' +
         '<span class="tag">' + (g.disponivel ? esc(g.cat || 'Disponível') : 'Já escolhido') + '</span>' +
         '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.desc) + '</p>' +
-        (g.preco ? '<div class="val">' + esc(brl(g.preco)) + '</div>' : '') + btn + '</div>';
+        btn + '</div>';
     }).join('');
   };
   const loadGifts = async () => {
@@ -614,7 +614,7 @@ td.n{text-align:right;white-space:nowrap}
     const b = e.target.closest('[data-id]'); if (!b || b.disabled) return;
     atual = GIFTS.find(g => g.id === b.dataset.id); if (!atual) return;
     el('res-t').textContent = atual.nome;
-    el('res-p').textContent = 'Coloque seu nome para reservar. Assim o presente fica indisponível para os outros convidados.';
+    el('res-p').textContent = 'Coloque seu nome para reservar. Assim o presente fica indisponível para os outros convidados, e você compra onde preferir.';
     el('res-err').textContent = '';
     el('res-nwrap').hidden = false; el('res-acts').hidden = false; el('res-done').hidden = true;
     el('res-ok').disabled = false;
@@ -633,7 +633,7 @@ td.n{text-align:right;white-space:nowrap}
         atual.disponivel = false; renderGifts();
         el('res-err').textContent = '';
         const link = safeUrl(atual.link);
-        el('res-p').textContent = 'Obrigado, ' + nome.split(' ')[0] + '! O presente está reservado em seu nome.' + (link ? ' Agora é só finalizar a compra na loja.' : '');
+        el('res-p').textContent = 'Obrigado, ' + nome.split(' ')[0] + '! O presente está reservado em seu nome. Você pode comprar na loja que preferir' + (link ? ', ou usar a sugestão de loja abaixo.' : '.');
         el('res-nwrap').hidden = true; el('res-acts').hidden = true; el('res-done').hidden = false;
         el('res-link').hidden = !link; if (link) el('res-link').href = link;
       } else if (r.erro === 'indisponivel') {
