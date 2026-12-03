@@ -19,8 +19,8 @@ LAYOUT: cena cheia no topo, contagem regressiva, cartão de embarque da cerimôn
 --bg:light-dark(#fbf7f2,#160f11);
 --ink:light-dark(#2a1a1d,#f4ebe4);
 --soft:light-dark(#6d5a5d,#c9b8b2);
---mar:light-dark(#7b2d3a,#c25a6a);
---marD:#5c1f2a;
+--mar:light-dark(#6b2230,#c77b6b);
+--marD:#4e1820;
 --ver:light-dark(#3f5b3a,#8fb084);
 --gir:#f2b632;
 --card:light-dark(#ffffff,#22181b);
@@ -37,14 +37,14 @@ h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:18px 16px}
 nav a{color:#fbeee3;text-decoration:none;font-size:15px;padding:10px 4px;opacity:.9}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.hero{position:relative;min-height:min(92vh,820px);display:grid;place-items:center;text-align:center;color:#fbeee3;overflow:hidden;background:#3b1820}
+.hero{position:relative;min-height:min(92vh,820px);display:grid;place-items:center;text-align:center;color:#fbeee3;overflow:hidden;background:#2e0f16}
 .hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;z-index:2;padding:96px 20px 120px}
+.hero .in{position:relative;z-index:2;padding:96px clamp(20px,6vw,80px) 120px;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(30,8,14,.62),rgba(30,8,14,.35) 55%,transparent 75%);text-shadow:0 2px 14px rgba(20,5,10,.75),0 1px 2px rgba(20,5,10,.6)}
 .mono{display:inline-grid;place-items:center;width:clamp(120px,18vw,168px);aspect-ratio:1;border:1.5px solid rgba(242,182,50,.85);border-radius:50%;margin-bottom:22px;background:rgba(40,14,20,.25);backdrop-filter:blur(2px)}
 .mono span{font-family:"Cormorant Garamond",serif;font-size:clamp(46px,7vw,64px);line-height:1;letter-spacing:.02em}
 .mono i{font-style:italic;color:var(--gir);font-size:.6em;margin:0 .12em}
 .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:0;text-wrap:balance}
-.hero p{margin:14px 0 0;font-size:17px;color:#f3dcd0}
+.hero p{margin:14px 0 0;font-size:18px;font-weight:500;color:#fff4ea}
 .hero .date{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,28px);margin-top:18px;color:#fff3e6}
 
 /* contagem */
@@ -106,7 +106,7 @@ input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline
 .opt{position:relative}
 .opt input{position:absolute;opacity:0}
 .opt span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;text-align:center;padding:8px}
-.opt input:checked+span{border-color:var(--mar);background:light-dark(#f6e9ea,#3a2228);color:var(--mar)}
+.opt input:checked+span{border-color:var(--mar);background:light-dark(#f2e3de,#3a1f22);color:var(--mar)}
 .hint{font-size:14px;color:var(--soft);margin:4px 0 0}
 .err{color:light-dark(#a3242f,#ff8f99);font-size:14px;min-height:1.2em;margin:0}
 .done-box{text-align:center;display:grid;gap:12px;justify-items:center}
@@ -166,7 +166,7 @@ footer p{margin:0;font-size:15px}
 .gift .ph-img{aspect-ratio:4/3;border-radius:12px;background:light-dark(#f3ece4,#2c2024);display:grid;place-items:center;overflow:hidden;margin-bottom:6px}
 .gift .ph-img img{width:100%;height:100%;object-fit:cover}
 .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#e9efe6,#24321f);color:var(--ver);align-self:flex-start}
-.gift.off .tag{background:light-dark(#efe3e5,#3a2228);color:var(--mar)}
+.gift.off .tag{background:light-dark(#f0e1db,#3a1f22);color:var(--mar)}
 .btn:disabled{opacity:.55;cursor:not-allowed}.btn:disabled:hover{background:transparent;color:var(--mar)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
 .filters button{min-height:44px}
@@ -202,13 +202,13 @@ td.n{text-align:right;white-space:nowrap}
   <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3a1520"/><stop offset=".55" stop-color="#7b2d3a"/><stop offset="1" stop-color="#d9874a"/>
+        <stop offset="0" stop-color="#2e0f16"/><stop offset=".55" stop-color="#5e1d28"/><stop offset="1" stop-color="#c27a44"/>
       </linearGradient>
       <radialGradient id="sun" cx=".5" cy=".5" r=".5">
         <stop offset="0" stop-color="#ffd877"/><stop offset=".6" stop-color="#f2b632" stop-opacity=".55"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f6e8d8" stop-opacity=".95"/><stop offset="1" stop-color="#cfe0d6" stop-opacity=".8"/>
+        <stop offset="0" stop-color="#e8dccd" stop-opacity=".7"/><stop offset="1" stop-color="#b9cfc3" stop-opacity=".6"/>
       </linearGradient>
       <g id="petal"><ellipse cx="0" cy="-15" rx="5.5" ry="13" fill="#f2b632"/></g>
       <g id="flower">
@@ -221,8 +221,8 @@ td.n{text-align:right;white-space:nowrap}
     <circle cx="600" cy="470" r="230" fill="url(#sun)"/>
     <circle cx="600" cy="470" r="70" fill="#ffd877" opacity=".9"/>
     <!-- montanhas ao fundo -->
-    <path d="M0 520 L160 380 L270 450 L420 300 L560 430 L600 410 L640 430 L800 290 L930 420 L1050 350 L1200 470 L1200 800 L0 800Z" fill="#5c2a35" opacity=".85"/>
-    <path d="M420 300 L470 345 L440 340 L420 360 L400 335Z M800 290 L850 335 L820 330 L800 352 L778 328Z" fill="#a86a6a" opacity=".5"/>
+    <path d="M0 520 L160 380 L270 450 L420 300 L560 430 L600 410 L640 430 L800 290 L930 420 L1050 350 L1200 470 L1200 800 L0 800Z" fill="#4a1a24" opacity=".9"/>
+    <path d="M420 300 L470 345 L440 340 L420 360 L400 335Z M800 290 L850 335 L820 330 L800 352 L778 328Z" fill="#8a5650" opacity=".5"/>
     <!-- penhasco com cachoeira -->
     <path d="M0 600 L120 500 L260 520 L470 470 L540 500 L540 800 L0 800Z" fill="#2f4630"/>
     <path d="M660 500 L760 470 L900 500 L1060 460 L1200 520 L1200 800 L660 800Z" fill="#2f4630"/>
@@ -366,8 +366,12 @@ td.n{text-align:right;white-space:nowrap}
       </div>
     </div>
     <div class="filters" id="filters">
-      <button class="btn sm" type="button" data-f="todos" aria-pressed="true">Todos</button>
-      <button class="btn sm" type="button" data-f="disp" aria-pressed="false">Disponíveis</button>
+      <button class="btn sm" type="button" data-c="Todos" aria-pressed="true">Todos</button>
+      <button class="btn sm" type="button" data-c="Cozinha" aria-pressed="false">Cozinha</button>
+      <button class="btn sm" type="button" data-c="Mesa" aria-pressed="false">Mesa</button>
+      <button class="btn sm" type="button" data-c="Quarto e banho" aria-pressed="false">Quarto e banho</button>
+      <button class="btn sm" type="button" data-c="Casa" aria-pressed="false">Casa</button>
+      <button class="btn sm" type="button" id="so-disp" aria-pressed="false">Só disponíveis</button>
     </div>
     <div class="gifts" id="gifts"><p class="state">Carregando a lista de presentes…</p></div>
   </div>
@@ -536,35 +540,72 @@ td.n{text-align:right;white-space:nowrap}
   el('copykey').addEventListener('click', () => { if (CONFIG.pixChave) copyTo(CONFIG.pixChave, el('pixkey'), CONFIG.pixChave + ' (copiada)'); });
 
   /* ---- Presentes ---- */
-  let GIFTS = [], filtro = 'todos', atual = null;
-  const icon = '<svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5" fill="none" stroke="#7b2d3a" stroke-width="1.4"/><path d="M3 9h18M12 9v11" stroke="#7b2d3a" stroke-width="1.4"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z" fill="#f2b632"/></svg>';
+  /* Lista base — aparece enquanto a planilha não está conectada.
+     Depois de conectada, a lista passa a vir da aba "Presentes" da planilha. */
+  const BASE = [
+    ['Cozinha','Jogo de panelas antiaderente','Para os primeiros almoços da casa nova.',350],
+    ['Cozinha','Panela de pressão','Feijão de domingo garantido.',180],
+    ['Cozinha','Air fryer','Praticidade no dia a dia.',400],
+    ['Cozinha','Liquidificador','Sucos, vitaminas e molhos.',180],
+    ['Cozinha','Batedeira','Para os bolos de fim de semana.',250],
+    ['Cozinha','Mixer','Sopas e cremes em segundos.',150],
+    ['Cozinha','Cafeteira elétrica','O café da manhã do casal.',150],
+    ['Cozinha','Micro-ondas','Esquentar a marmita sem pressa.',600],
+    ['Cozinha','Sanduicheira','Lanche rápido no fim do dia.',100],
+    ['Cozinha','Jogo de facas','Afiadas para a cozinha nova.',120],
+    ['Cozinha','Potes herméticos','Cozinha organizada.',90],
+    ['Cozinha','Kit de assadeiras','Para lasanhas e bolos.',90],
+    ['Cozinha','Escorredor de louça','Item que toda casa precisa.',80],
+    ['Mesa','Aparelho de jantar','Pratos fundos, rasos e de sobremesa.',220],
+    ['Mesa','Faqueiro 24 peças','Para receber a família.',120],
+    ['Mesa','Jogo de copos','Para brindar em casa.',80],
+    ['Mesa','Jogo de taças','Para as datas especiais.',100],
+    ['Mesa','Jogo americano e guardanapos','Mesa posta com carinho.',70],
+    ['Quarto e banho','Jogo de cama casal','Lençol, fronhas e muito descanso.',200],
+    ['Quarto e banho','Edredom casal','Para as noites frias de Minas.',220],
+    ['Quarto e banho','Par de travesseiros','Bons sonhos para os dois.',120],
+    ['Quarto e banho','Jogo de toalhas de banho','Macias e de casa nova.',150],
+    ['Quarto e banho','Tapetes de banheiro','Conforto ao sair do banho.',60],
+    ['Casa','Aspirador de pó','Faxina mais leve.',300],
+    ['Casa','Ferro de passar','Roupa sempre alinhada.',130],
+    ['Casa','Ventilador','Para o calor do verão.',200],
+    ['Casa','Varal de chão','Para a área de serviço.',90],
+    ['Casa','Cesto de roupa','Organização no quarto.',70],
+    ['Casa','Kit de organizadores','Armários em ordem.',80]
+  ].map((g, i) => ({ id: String(i + 1), cat: g[0], nome: g[1], desc: g[2], preco: g[3], link: '', img: '', disponivel: true }));
+
+  let GIFTS = [], cat = 'Todos', soDisp = false, atual = null, online = false;
+  const icon = '<svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5" fill="none" stroke="#6b2230" stroke-width="1.4"/><path d="M3 9h18M12 9v11" stroke="#6b2230" stroke-width="1.4"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z" fill="#f2b632"/></svg>';
   const renderGifts = () => {
-    const lista = GIFTS.filter(g => filtro === 'todos' || g.disponivel);
-    if (!lista.length) { el('gifts').innerHTML = '<p class="state">' + (GIFTS.length ? 'Todos os presentes já foram escolhidos. Você ainda pode presentear por Pix!' : 'A lista de presentes estará disponível em breve.') + '</p>'; return; }
+    const lista = GIFTS.filter(g => (cat === 'Todos' || g.cat === cat) && (!soDisp || g.disponivel));
+    if (!lista.length) { el('gifts').innerHTML = '<p class="state">' + (GIFTS.length ? 'Nenhum presente disponível nesta categoria. Você ainda pode presentear por Pix!' : 'A lista de presentes estará disponível em breve.') + '</p>'; return; }
     el('gifts').innerHTML = lista.map(g => {
       const img = safeUrl(g.img);
+      const btn = !g.disponivel ? '<button class="btn sm" type="button" disabled>Indisponível</button>'
+        : online ? '<button class="btn sm" type="button" data-id="' + esc(g.id) + '">Vou dar este</button>'
+        : '<button class="btn sm" type="button" disabled>Reservas em breve</button>';
       return '<div class="gift' + (g.disponivel ? '' : ' off') + '">' +
         '<div class="ph-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : icon) + '</div>' +
-        '<span class="tag">' + (g.disponivel ? 'Disponível' : 'Já escolhido') + '</span>' +
+        '<span class="tag">' + (g.disponivel ? esc(g.cat || 'Disponível') : 'Já escolhido') + '</span>' +
         '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.desc) + '</p>' +
-        (g.preco ? '<div class="val">' + esc(brl(g.preco)) + '</div>' : '') +
-        '<button class="btn sm" type="button" data-id="' + esc(g.id) + '"' + (g.disponivel ? '' : ' disabled') + '>' + (g.disponivel ? 'Vou dar este' : 'Indisponível') + '</button></div>';
+        (g.preco ? '<div class="val">' + esc(brl(g.preco)) + '</div>' : '') + btn + '</div>';
     }).join('');
   };
   const loadGifts = async () => {
+    if (!CONFIG.apiUrl) { GIFTS = BASE; online = false; renderGifts(); return; }
     try {
       const r = await api({ acao: 'presentes' });
       if (!r.ok) throw new Error('api');
-      GIFTS = r.presentes; renderGifts();
+      GIFTS = r.presentes; online = true; renderGifts();
     } catch (e) {
-      el('gifts').innerHTML = '<p class="state">' + (e.message === 'semapi' ? 'A lista de presentes estará disponível em breve.' : 'Não foi possível carregar a lista agora. Tente atualizar a página.') + '</p>';
+      GIFTS = BASE; online = false; renderGifts();
     }
   };
   loadGifts();
   el('filters').addEventListener('click', e => {
-    const b = e.target.closest('[data-f]'); if (!b) return;
-    filtro = b.dataset.f;
-    el('filters').querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'so-disp') { soDisp = !soDisp; b.setAttribute('aria-pressed', soDisp); }
+    else { cat = b.dataset.c; el('filters').querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
     renderGifts();
   });
 
